@@ -1,11 +1,8 @@
 {
   "name": "game-dev",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
-  },
-  "forwardPorts": [6080],
-  "portsAttributes": {
-    "6080": { "label": "Game desktop" }
-  }
+  "forwardPorts": [6901],
+  "portsAttributes": { "6901": { "label": "Game (Selkies)" } },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y xfce4 xfce4-terminal dbus-x11 python3 python3-pygame && curl -fsSL -o /tmp/selkies.deb https://github.com/selkies-project/selkies/releases/download/2.3.1/selkies-2.3.1-amd64.deb && sudo apt-get install -y /tmp/selkies.deb",
+  "postStartCommand": "mkdir -p ~/.config/autostart && printf '[Desktop Entry]\\nType=Application\\nName=My game\\nExec=sh -c \"cd ${containerWorkspaceFolder} && python3 selkies_codespaces.py\"\\n' > ~/.config/autostart/game.desktop && mkdir -p -m 700 /tmp/runtime-game && SELKIES_QUARANTINE_XDG=off XDG_RUNTIME_DIR=/tmp/runtime-game SELKIES_BASIC_AUTH_PASSWORD=vscode setsid selkies session --session=xfce --port=6901 --enable-https=false --basic-auth-user=user > /tmp/selkies.log 2>&1 &"
 }
